@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daymark | To-Do List</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <p class="logo"><span aria-hidden="true">✓</span> Daymark</p>
+      <nav aria-label="Task filters">
+        <button class="nav-btn active" data-status="all">All tasks</button>
+        <button class="nav-btn" data-status="active">Active tasks</button>
+        <button class="nav-btn" data-status="completed">Completed tasks</button>
+        <h2>Categories</h2>
+        <button class="nav-btn active" data-category="all">All categories</button>
+        <button class="nav-btn" data-category="Personal">Personal</button>
+        <button class="nav-btn" data-category="Work">Work</button>
+        <button class="nav-btn" data-category="Study">Study</button>
+        <button class="nav-btn" data-category="Other">Other</button>
+      </nav>
+    </aside>
+
+    <main>
+      <header class="top">
+        <div>
+          <h1>Welcome back</h1>
+          <p id="today"></p>
+        </div>
+        <button id="addBtn" class="btn primary">+ Add task</button>
+      </header>
+
+      <section class="stats" aria-label="Task statistics">
+        <p><strong id="total">0</strong> Total</p>
+        <p><strong id="done">0</strong> Completed</p>
+        <p><strong id="pending">0</strong> Pending</p>
+      </section>
+
+      <section class="progress">
+        <label for="bar">Overall progress: <span id="percent">0%</span></label>
+        <progress id="bar" max="100" value="0"></progress>
+      </section>
+
+      <div class="toolbar">
+        <input type="search" id="search" placeholder="Search by title" aria-label="Search tasks by title">
+        <button id="clearBtn" class="btn">Clear completed</button>
+      </div>
+
+      <ul id="taskList"></ul>
+      <p id="empty" class="empty" hidden></p>
+    </main>
+  </div>
+
+  <dialog id="dialog" aria-labelledby="dialogTitle">
+    <form id="taskForm">
+      <h2 id="dialogTitle">Add task</h2>
+      <label for="title">Title</label>
+      <input id="title" maxlength="100" required autocomplete="off">
+      <label for="description">Description (optional)</label>
+      <textarea id="description" rows="3" maxlength="300"></textarea>
+      <label for="category">Category</label>
+      <select id="category">
+        <option>Personal</option>
+        <option>Work</option>
+        <option>Study</option>
+        <option>Other</option>
+      </select>
+      <div class="form-actions">
+        <button type="button" id="cancelBtn" class="btn">Cancel</button>
+        <button type="submit" class="btn primary">Save task</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
